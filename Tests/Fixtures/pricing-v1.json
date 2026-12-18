@@ -1,0 +1,28 @@
+{
+  "effective": "2026-12-18",
+  "input": 2000, "cached": 900, "written": 100, "output": 300,
+  "cases": [
+    {"model":"gpt-6.2-sol", "tier":"priority", "usd":0.01068},
+    {"model":"GPT-6.2-SOL-2024-02-29", "tier":"FAST", "usd":0.01068},
+    {"model":"gpt-6.2-sol-2026-02-29", "tier":"fast", "usd":null},
+    {"model":"gpt-6.2-sol", "tier":"ultrafast", "usd":0.01602},
+    {"model":"gpt-6.2-sol", "tier":"flex", "usd":null},
+    {"model":"gpt-6.2-sol", "tier":"batch", "usd":0.00267},
+    {"model":"gpt-6.1-sol", "tier":"flex", "usd":0.00267},
+    {"model":"gpt-6.1-sol", "tier":"ultrafast", "usd":0.03204},
+    {"model":"gpt-6.1-sol", "tier":"", "long":true, "usd":0.00918},
+    {"model":"gpt-6.3-astra", "tier":"standard", "usd":0.02136},
+    {"model":"gpt-6.3-astra", "tier":"ultrafast", "usd":null},
+    {"model":"gpt-5.5", "tier":"priority", "usd":0.037375},
+    {"model":"gpt-5.5", "tier":"priority", "long":true, "usd":null},
+    {"model":"gpt-5.4", "tier":"fast", "long":true, "usd":null},
+    {"model":"gpt-5.4-nano", "tier":"priority", "usd":null},
+    {"model":"gpt-4o", "tier":"priority", "usd":0.0116875},
+    {"model":"gpt-4o-mini", "tier":"fast", "usd":0.0006875},
+    {"model":"gpt-4o-mini", "tier":"batch", "usd":null},
+    {"model":"gpt-4.1", "tier":"priority", "long":true, "usd":0.0088375},
+    {"model":"gpt-4.1", "tier":"flex", "usd":null},
+    {"model":"unknown", "tier":"default", "usd":null},
+    {"model":"gpt-6.1-sol", "tier":"unknown", "usd":null}
+  ]
+}

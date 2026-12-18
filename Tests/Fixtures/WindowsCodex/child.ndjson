@@ -1,0 +1,10 @@
+{"type":"session_meta","timestamp":"2026-12-01T10:00:01.500Z","payload":{"id":"agent","thread_source":"subagent","cwd":"C:/工作 区/项目A/"}}
+{"type":"event_msg","timestamp":"2026-12-01T10:00:00.125Z","payload":{"type":"task_started","turn_id":"build"}}
+{"type":"token_usage_record","payload":{"thread_id":"main","turn_id":"build","usage":{"input_tokens":1000,"output_tokens":100,"total_tokens":1100},"thread_token_usage":{"total_tokens":1100}}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":2000,"output_tokens":300,"total_tokens":2300}}}}
+{"type":"event_msg","timestamp":"2026-12-01T10:00:04.420Z","payload":{"type":"task_complete","turn_id":"build","duration_ms":4222}}
+{"type":"event_msg","timestamp":"2026-12-01T10:00:01.750Z","payload":{"type":"task_started","turn_id":"verify"}}
+{"type":"turn_context","payload":{"turn_id":"verify","model":"gpt-5.4-mini"}}
+{"type":"token_usage_record","payload":{"thread_id":"agent","turn_id":"verify","usage":{"input_tokens":800,"cached_input_tokens":400,"output_tokens":50,"reasoning_output_tokens":30,"total_tokens":850},"thread_token_usage":{"total_tokens":850}}}
+{"type":"event_msg","timestamp":"2026-12-01T10:00:03.900Z","payload":{"type":"task_complete","turn_id":"verify","duration_ms":2111}}
+{"type":"event_msg","timestamp":"2026-12-01T10:00:04.500Z","payload":{"type":"task_complete","turn_id":"missing-start","duration_ms":90}}

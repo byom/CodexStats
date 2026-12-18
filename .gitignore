@@ -1,0 +1,19 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+*.sqlite*
+*.jsonl*
+*.trace
+
+# Personal preview exports from the local logs
+/Design/*.png
+/使用指南.html
+# .NET artifacts
+**/obj/
+**/bin/
+.vs/
+*.user
+*.suo
+*.pdb
+*.temp

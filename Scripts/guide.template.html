@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Codex Stats {{version}} · 使用指南</title>
+<style>
+:root{--bg:#f5f7fc;--fg:#1a2338;--muted:#56647c;--paper:#fff;--line:#dfe5ef;--accent:#415bdb;--tint:#e8edff;--teal:#087c6c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);margin:0;font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1140px;width:91%;margin:0 auto;padding:30px 0 65px}
+nav,.brand,.links,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.bar{justify-content:space-between}nav{padding-bottom:21px;border-bottom:1px solid var(--line)}.links{gap:24px}.links a{color:var(--muted);font-size:14px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.55px}.brand small{color:var(--accent);font-size:12px;background:var(--tint);border-radius:6px;padding:1px 8px;letter-spacing:.5px}
+.logo{display:flex;align-items:center;justify-content:center;gap:3px;width:33px;height:33px;border-radius:10px;background:#5269ed}.logo i{height:10px;width:4px;background:white;border-radius:2px}.logo i:nth-child(2){height:19px}.logo i:nth-child(3){height:14px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}header{padding:45px 0 15px}
+h1,h2,h3{line-height:1.35;letter-spacing:-.022em;margin:0}h1{font-size:clamp(30px,4.4vw,45px);margin:10px 0 14px;letter-spacing:-.04em}h2{font-size:25px;margin-bottom:16px}h3{font-size:18px;margin:7px 0 10px}
+.eyebrow{font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.1em}p{margin:0 0 12px;color:var(--muted)}.intro{max-width:860px;font-size:17px}strong{color:var(--fg)}
+section{margin-top:42px;scroll-margin-top:22px}
+.systems{display:grid;grid-template-columns:1fr 1fr;gap:18px}.systems article{border:1px solid var(--line);border-radius:16px;padding:19px 22px 9px;background:var(--paper)}
+article p{font-size:15px}.platform{display:flex;align-items:center;gap:9px}.platform:before{content:"";width:9px;height:9px;border-radius:5px;background:var(--accent)}.systems article:last-child .platform:before{background:var(--teal)}
+figure{margin:16px 0 0;display:flex;flex-direction:column-reverse;gap:14px}figure[hidden]{display:none}img{display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:14px}figcaption,.note{font-size:14px;color:var(--muted)}.note{margin-top:9px}
+button{appearance:none;cursor:pointer;font:inherit;font-size:14px;border-radius:8px;padding:6px 12px;color:var(--muted);background:transparent;border:1px solid transparent}
+button[aria-pressed=true]{background:var(--paper);color:var(--accent);border-color:var(--line);font-weight:600}button:hover{color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+#views{display:flex;gap:3px;flex-wrap:wrap}.bar h2{margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:650}th[scope=row]{min-width:113px;width:17%}td{color:var(--muted)}thead{background:var(--tint)}
+code,kbd{font:13px/1.65 ui-monospace,Consolas,SFMono-Regular,monospace;border-radius:5px;padding:3px 6px;color:var(--accent);background:var(--tint);overflow-wrap:anywhere}
+aside{border-left:3px solid var(--accent);padding:16px 22px;background:var(--paper);border-radius:0 12px 12px 0;margin-top:21px}aside p{margin:4px 0 0}
+ol{padding-left:22px;color:var(--muted)}li{padding-left:5px;margin:10px 0}li::marker{color:var(--accent);font-weight:600}
+details{border-bottom:1px solid var(--line);padding:14px 2px}summary{cursor:pointer;font-weight:600}details p{font-size:15px;margin:12px 0 0}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:38px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:720px){main{width:92%;padding-top:18px}.systems{grid-template-columns:1fr;gap:12px}.links{gap:12px}.links a{font-size:13px}header{padding-top:28px}section{margin-top:30px}.intro,body{font-size:15px}td,th{padding:10px 5px}th[scope=row]{min-width:82px}button{padding:5px 7px}.systems article{padding:12px 16px 6px}}
+@media(prefers-color-scheme:dark){:root{--bg:#161923;--fg:#f3f5fc;--paper:#222633;--line:#394155;--muted:#b3bed1;--accent:#a4b1ff;--tint:#303a58;--teal:#6cdbc2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.links,#views,footer a{display:none}figure[hidden]{display:flex}figure,article,aside,tr{break-inside:avoid}body{background:#fff;color:#111}main{padding:0}img{max-height:17cm;object-fit:contain}details>*{display:block}}
+</style>
+</head>
+<body>
+<main id="top">
+<nav aria-label="本页目录"><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Codex Stats <small>{{version}}</small></div>
+<div class="links"><a href="#start">开始使用</a><a href="#tour">界面图解</a><a href="#monitor">实时监控</a><a href="#backup">导入备份</a><a href="#metrics">读懂统计</a><a href="#privacy">数据与隐私</a></div></nav>
+<header id="start"><div class="eyebrow">WINDOWS &nbsp; / &nbsp; macOS &nbsp; · &nbsp; 本地会话统计</div>
+<h1>这一轮跑了多久，用了多少 Token？</h1>
+<p class="intro">在「实时监控」查看正在运行的任务，点击会话展开最新一轮。「用量概览」默认汇总最近 7 天的主会话，点击趋势图中的柱形即可查找耗时最长或用量最高的任务。</p>
+</header>
+<div class="systems">
+<article><h3 class="platform">Windows</h3>
+<p>Intel 和 AMD 电脑选 <strong>x64</strong>，骁龙等 ARM 电脑选 <strong>ARM64</strong>。右键 ZIP 选择「全部解压」，运行 <code>CodexStats.exe</code>。程序自带 .NET 运行时，无需管理员权限。</p>
+<p>默认读取 <code>%USERPROFILE%\.codex</code>，按 <kbd>Ctrl + R</kbd> 刷新，按 <kbd>Ctrl + O</kbd> 选目录。</p>
+</article>
+<article><h3 class="platform">macOS</h3>
+<p>适用于 Apple 芯片和 macOS 14 及以上。解压后将 <strong>Codex Stats.app</strong> 放进个人「应用程序」目录并打开。已安装时可通过 Spotlight 搜索应用名。</p>
+<p>默认读取 <code>~/.codex</code>，按 <kbd>⌘ R</kbd> 刷新。导入 Windows 备份时，选「数据与计价 → 选择日志目录」。</p>
+</article></div>
+<p class="note">两个版本均为独立的本地工具。启动进程若设置了 <code>CODEX_HOME</code>，默认优先使用它。从 1.1 升级后会重新读取一次日志，以补齐每轮的最后活动时间。此后优先读取新增内容。</p>
+<section id="tour"><div class="bar"><h2>界面图解</h2><div id="views" role="group" aria-label="选择示例界面"><!-- buttons --></div></div>
+<!-- figures -->
+<p class="note">图中使用合成会话和演示数值，取自 Windows 版界面渲染。macOS 版使用系统原生控件，部分按钮的位置和外观略有差异。</p>
+</section>
+<section id="monitor"><h2>跟踪正在进行的任务</h2>
+<p>按 <kbd>Ctrl + 6</kbd> 或 <kbd>⌘ 6</kbd> 打开实时监控。上方的时间取当前进行最久的一轮，Token 和估算费用合计所有进行中轮次已写入日志的用量。下方逐行显示各会话最新一轮的数值。</p>
+<div class="systems">
+<article><h3 class="platform">置顶与查看</h3><p>最近 12 个会话按活动时间显示。所有置顶和进行中的会话都会保留在列表里。点击图钉可置顶或取消，点击会话直达最新一轮。按 Esc 返回。</p>
+<p>监控覆盖当前目录中的主会话、子任务、自动审查与归档记录。切换日志目录后置顶列表也随之切换。应用无法获知 Codex 窗口当前选中了哪个会话。</p></article>
+<article><h3 class="platform">自动更新</h3><p>应用在前台时每 5 秒左右检查日志变化，计时按秒更新。切换至后台或最小化时暂停，返回窗口后补读。源日志可能延迟写入，Token 和费用随记录出现。</p>
+<p>点击「暂停刷新」可冻结数据和计时，再点「恢复刷新」继续。暂停时仍可按 <kbd>Ctrl + R</kbd> 或 <kbd>⌘ R</kbd> 读取最新快照。</p></article>
+</div>
+<table><tbody>
+<tr><th scope="row">进行中</th><td>会话最新一轮没有结束记录，且过去 15 分钟有日志活动。按开始时间推算至今，可能包含等待或用户确认。仅用作实时参考。</td></tr>
+<tr><th scope="row">缺少结束</th><td>已归档、后续轮次已经开始，或超过 15 分钟没有新记录。应用停止推算耗时。后续收到新的活动或结束记录时更新状态。</td></tr>
+<tr><th scope="row">已完成 / 已中断</th><td>收到结束记录后，执行时间按日志结算一次。未结束时已显示的 Token 会继续保留，不会因状态变化重复累计。</td></tr>
+</tbody></table>
+</section>
+<section id="backup"><h2>在另一台电脑查看会话</h2>
+<ol><li>关闭源电脑上的 Codex，另建一个备份文件夹。只复制所需的 <code>sessions</code> 或 <code>archived_sessions</code>，保留原有子目录和文件名。支持 <code>.jsonl</code> 及 <code>.jsonl.zst</code>。</li>
+<li>如需还原会话名称和类型，可复制同级的 <code>session_index.jsonl</code> 与 <code>state_*.sqlite</code>。复制数据库前请正常关闭 Codex，避免未写回的变更遗漏。日志可能含对话和代码，请妥善保管。<strong>无需复制凭据、配置或整个用户目录。</strong></li>
+<li>在目标电脑打开「数据与计价」，点击「选择日志目录」，选择备份文件夹。也可直接选择 <code>.codex</code>、<code>sessions</code> 或归档目录。日期按查看电脑的本地时区显示。</li>
+<li>自选目录默认展示全部时间，与本机记录分开统计。要恢复原来的数据和筛选，点击「切回本机」。如需长期查看，请保留备份在原位置。</li></ol>
+</section>
+<section id="metrics"><h2>读懂时间、Token 和费用</h2>
+<table><tbody>
+<tr><th scope="row">统计范围</th><td>默认选择主会话，包含用户会话和委派会话，也包含已归档记录。左下角可切换到子任务与自动审查，或合并全部类型。相同 ID 的已识别继承副本会去重。</td></tr>
+<tr><th scope="row">累计执行</th><td>逐轮累加从任务开始到结束的时间，包含工具运行和轮内等待，不计两次提问之间的空档。并行时一天的累计值可能超过 24 小时。</td></tr>
+<tr><th scope="row">去重用时</th><td>将同一时间内执行的任务合并。两轮各执行 10 分钟、其中 4 分钟重叠时，累计执行 20 分钟，去重用时 16 分钟。点击「时间线」可看到重叠的位置。</td></tr>
+<tr><th scope="row">日期与上期</th><td>按每轮开始日期计入趋势和会话列表，起止日期均包含在内。上期是紧邻之前的等长日期范围。时间线将已经筛选的任务在本地午夜切开。</td></tr>
+<tr><th scope="row">缓存命中率</th><td>缓存读取量除以全部输入量。普通输入已扣除缓存读取和缓存写入。环图按普通输入、缓存读取、缓存写入、模型输出四项合计计算占比，推理用量单列为明细。</td></tr>
+<tr><th scope="row">数字单位</th><td>达到 100,000,000 即用「亿」表示，最多保留两位小数。例如 123,456,789 显示为 <strong>1.23亿</strong>，1,000,000,000 显示为 <strong>10亿</strong>。较小数值仍以 K（千）或 M（百万）简写。略低于 1 亿且舍入会误读为 1 亿时显示「&lt;1亿」。悬停或导出 CSV 可查看原值。</td></tr>
+<tr><th scope="row">模型切换</th><td>一轮使用多个模型时，用量与费用按模型分别计算。每个相关模型显示整轮耗时，不能跨模型直接相加。</td></tr>
+<tr><th scope="row">数据缺口</th><td>缺少记录时显示「—」。未结束任务保留已记录的 Token，暂不计时。按两个时间戳推算的耗时另有标识。部分模型缺少价格时金额带 *，缺价部分不会按零计费。</td></tr>
+</tbody></table>
+<aside><strong>API 估算不等于实际扣费</strong><p>按 2026 年 12 月 18 日的 <a href="https://developers.openai.com/api/docs/pricing/" rel="noreferrer noopener">OpenAI 公开 API 价格</a>将历史用量换算为美元，区分模型、缓存、上下文长度和支持的速度档位。它无法反映订阅额度、积分消耗或实际账单，也未另计搜索、图像、音视频等工具费用。</p></aside>
+</section>
+<section id="privacy"><h2>数据与隐私</h2>
+<p>程序在本机读取日志，无需登录或 API Key。统计索引只保存标识、项目路径、时间和用量等字段。置顶偏好保存来源与会话标识的哈希值。会话名在内存中处理，提问摘要仅在打开详情时读取，离开详情即释放。</p>
+<p>点击右上角的眼睛按钮开启隐私模式。会话名和项目改用匿名编号，提问摘要不再加载。<strong>普通模式的会话 CSV 包含标题和目录</strong>，分享前请先开启隐私模式。逐轮 CSV 始终不含提问正文。会话 CSV 使用当前筛选结果，逐轮 CSV 使用详情页当前范围。从监控打开详情时使用完整会话。</p>
+<table><thead><tr><th>操作</th><th>Windows</th><th>macOS</th></tr></thead><tbody>
+<tr><th scope="row">打开指南</th><td>F1</td><td>菜单栏「帮助 → Codex Stats 使用指南」</td></tr>
+<tr><th scope="row">切换页面</th><td>Ctrl + 1 至 5</td><td>⌘ 1 至 5</td></tr>
+<tr><th scope="row">实时监控</th><td>Ctrl + 6</td><td>⌘ 6</td></tr>
+<tr><th scope="row">搜索会话</th><td>Ctrl + F</td><td>在「会话记录」按 ⌘ F</td></tr>
+<tr><th scope="row">返回</th><td>Esc 或 Alt + ←</td><td>Esc 或 ⌘ [</td></tr>
+<tr><th scope="row">隐私模式</th><td>Ctrl + Shift + P</td><td>⇧ ⌘ P</td></tr>
+<tr><th scope="row">导出 CSV</th><td>会话或详情页按 Ctrl + E</td><td>点击导出按钮</td></tr>
+</tbody></table>
+</section>
+<section id="help"><h2>常见问题</h2>
+<details><summary>看不到会话怎么办？</summary><p>先选「全部时间」和「全部类型」，勾选包含已归档会话。如果数据仍为空，在「数据与计价」检查正在使用的目录和扫描结果。使用 WSL 时可以选择对应发行版中的日志目录，或先把需要的日志复制到 Windows 本地。仅云端存在的任务不会自动出现。</p></details>
+<details><summary>切换目录后提示读取失败怎么办？</summary><p>先检查移动硬盘连接、文件权限和磁盘空间。临时读取失败且文件没有新变化时，前台自动刷新会在约 30 秒后重试。日志全部不可读时保留上次成功的快照。检测到日志变化或手动刷新时可提前重试。</p></details>
+<details><summary>如何在 Windows 本机自检？</summary><p>在解压后的目录打开 PowerShell，运行 <code>powershell.exe -NoProfile -File .\Test-Windows.ps1 -Manual -Report .\验收报告.html -SampleDirectory .\示例日志</code>。报告和示例路径需尚不存在。脚本使用合成日志，自检不会读取个人会话，不会上传报告。若系统策略限制脚本，可从 PowerShell 执行 <code>Start-Process .\CodexStats.exe -ArgumentList '--self-test' -Wait -PassThru</code>，退出码 0 表示应用内置自动检查通过。显示缩放和系统文件选择器仍需实际操作确认。</p></details>
+<details><summary>什么情况下需要重建索引？</summary><p>如果替换或重写了历史日志，正常刷新后数字仍不一致，请在「数据与计价」点击「重建索引」。它会重新读取日志，保留原始文件。如果确认应用自建索引损坏，手动重建会先把坏文件及其相关日志隔离到带 <code>.corrupt-</code> 的备份中。文件被锁定时请先关闭其他正在使用该索引的进程。使用外接存储时，先确认目录已连接且能访问。</p></details>
+<details><summary>系统提示应用来源未知怎么办？</summary><p>此版本未经 Windows 代码签名或 Apple 公证，首次打开时系统可能显示安全提示。请核对来源和 SHA-256 校验值。受管理的设备请遵守本机软件策略。</p></details>
+<details><summary>怎样移除工具和索引？</summary><p>先退出应用，再删除解压目录或应用本体。Windows 的偏好和索引在 <code>%LOCALAPPDATA%\CodexStats</code>，macOS 的索引在 <code>~/Library/Application Support/Codex Stats</code>。只移除工具自己的缓存，保留 Codex 会话目录。</p></details>
+</section>
+<section id="changes"><h2>本次更新</h2>
+<p><strong>1.1.1 修复</strong>　双端共用离线价格表，统一普通输入与缓存读写的划分。补齐毫秒时间戳、来源别名、夏令时和异常索引恢复。改进 Windows 中文路径及 WSL 路径检查。</p>
+<p><strong>1.2 新功能</strong>　新增实时监控、会话置顶、暂停与继续、最新轮次跳转和亿级用量显示。优化历史看板计算和大目录增量读取。1.2 安装包已包含上述修复。</p>
+</section>
+<footer><span>Codex Stats {{version}} · 独立本地工具 · 离线指南</span><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>
+const views=Array.from(document.querySelectorAll('#views button'));
+function choose(button) {
+  for(const item of views){
+    item.setAttribute('aria-pressed',String(item===button));
+    document.getElementById(item.getAttribute('aria-controls')).hidden=item!==button;
+  }
+}
+for(const item of views)item.addEventListener('click',()=>choose(item));
+</script>
+</body></html>

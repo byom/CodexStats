@@ -1,0 +1,67 @@
+{
+  "inputs": {
+    "active.ndjson": "sessions/2026/12/01/active.JSONL",
+    "copy.ndjson": "sessions/2026/12/01/copy.jsonl",
+    "child.ndjson": "sessions/2026/12/01/child.jsonl",
+    "legacy.ndjson": "archived_sessions/legacy.jsonl.zst",
+    "session_index.ndjson": "session_index.jsonl"
+  },
+  "expected": {
+    "report": {
+      "files": 4, "compressed": 1, "duplicates": 1, "inherited": 1,
+      "orphanEnds": 1, "detailedRecords": 3, "failures": 0, "skipped": 0
+    },
+    "sessions": {
+      "main": {
+        "title": "主会话", "directory": "C:\\工作 区\\项目A", "kind": "user", "archived": false,
+        "turns": {
+          "build": {
+            "ordinaryInput": 1000, "lastActivityMs": 1796119204420,
+            "durationMs": 4222, "firstTokenMs": 44, "estimated": false, "status": "completed",
+            "model": "gpt-6.2-sol", "tier": "priority", "requests": 2, "snapshots": 0, "calls": 1,
+            "input": 2000, "cached": 900, "written": 100, "output": 300, "reasoning": 80,
+            "total": 2300, "costMicrosUsd": 10680
+          },
+          "cancel": {
+            "ordinaryInput": 0, "lastActivityMs": 1796119209250,
+            "durationMs": 750, "firstTokenMs": null, "estimated": true, "status": "interrupted",
+            "model": "gpt-6.2-sol", "tier": "priority", "requests": 0, "snapshots": 0, "calls": 0,
+            "input": 0, "cached": 0, "written": 0, "output": 0, "reasoning": 0,
+            "total": 0, "costMicrosUsd": null
+          }
+        }
+      },
+      "agent": {
+        "title": "子任务", "directory": "C:\\工作 区\\项目A", "kind": "child", "archived": false,
+        "turns": {
+          "verify": {
+            "ordinaryInput": 400, "lastActivityMs": 1796119203900,
+            "durationMs": 2111, "firstTokenMs": null, "estimated": false, "status": "completed",
+            "model": "gpt-5.4-mini", "tier": "default", "requests": 1, "snapshots": 0, "calls": 0,
+            "input": 800, "cached": 400, "written": 0, "output": 50, "reasoning": 30,
+            "total": 850, "costMicrosUsd": 555
+          }
+        }
+      },
+      "legacy": {
+        "title": "归档会话", "directory": "\\\\NAS\\共享\\归档", "kind": "user", "archived": true,
+        "turns": {
+          "old": {
+            "ordinaryInput": 500, "lastActivityMs": 1793588402650,
+            "durationMs": 2550, "firstTokenMs": null, "estimated": true, "status": "completed",
+            "model": "gpt-5.4", "tier": "default", "requests": 0, "snapshots": 2, "calls": 0,
+            "input": 800, "cached": 300, "written": 0, "output": 150, "reasoning": 20,
+            "total": 950, "costMicrosUsd": 3575
+          },
+          "open": {
+            "ordinaryInput": 30, "lastActivityMs": 1793588405000,
+            "durationMs": null, "firstTokenMs": null, "estimated": false, "status": "open",
+            "model": "unknown-test-model", "tier": "default", "requests": 0, "snapshots": 1, "calls": 0,
+            "input": 30, "cached": 0, "written": 0, "output": 20, "reasoning": 0,
+            "total": 50, "costMicrosUsd": null
+          }
+        }
+      }
+    }
+  }
+}

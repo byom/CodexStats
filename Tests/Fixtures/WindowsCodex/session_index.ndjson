@@ -1,0 +1,3 @@
+{"id":"main","thread_name":"主会话"}
+{"id":"agent","thread_name":"子任务"}
+{"id":"legacy","thread_name":"归档会话"}

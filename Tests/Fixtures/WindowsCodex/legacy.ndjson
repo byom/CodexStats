@@ -1,0 +1,10 @@
+{"type":"session_meta","timestamp":"2026-11-02T03:00:00.000Z","payload":{"id":"legacy","cwd":"\\\\?\\UNC\\NAS\\共享\\归档\\"}}
+{"type":"event_msg","timestamp":"2026-11-02T03:00:00.100Z","payload":{"type":"turn_started","turn_id":"old"}}
+{"type":"turn_context","payload":{"turn_id":"old","model":"gpt-5.4"}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":9000,"cached_input_tokens":4000,"output_tokens":1000,"reasoning_output_tokens":400,"total_tokens":10000},"last_token_usage":{"input_tokens":600,"cached_input_tokens":200,"output_tokens":100,"reasoning_output_tokens":10,"total_tokens":700}}}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":9000,"cached_input_tokens":4000,"output_tokens":1000,"reasoning_output_tokens":400,"total_tokens":10000}}}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":9200,"cached_input_tokens":4100,"output_tokens":1050,"reasoning_output_tokens":410,"total_tokens":10250}}}}
+{"type":"event_msg","timestamp":"2026-11-02T03:00:02.650Z","payload":{"type":"turn_completed","turn_id":"old"}}
+{"type":"event_msg","timestamp":"2026-11-02T03:00:05.000Z","payload":{"type":"turn_started","turn_id":"open"}}
+{"type":"turn_context","payload":{"turn_id":"open","model":"unknown-test-model"}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":30,"output_tokens":20,"total_tokens":50}}}}

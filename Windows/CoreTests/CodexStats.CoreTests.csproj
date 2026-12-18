@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/CodexStats.Core.csproj" />
+    <Content Include="../../Tests/Fixtures/pricing-v1.json"
+             Link="Fixtures/pricing-v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../Tests/Fixtures/WindowsCodex/*"
+             Link="Fixtures/WindowsCodex/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

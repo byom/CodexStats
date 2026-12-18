@@ -1,0 +1,13 @@
+{"type":"session_meta","timestamp":"2026-12-01T10:00:00.000Z","payload":{"id":"main","originator":"Codex Desktop","cwd":"\\\\?\\c:\\工作 区\\项目A\\"}}
+{"type":"event_msg","timestamp":"2026-12-01T10:00:00.125Z","payload":{"type":"task_started","turn_id":"build"}}
+{"type":"turn_context","payload":{"turn_id":"build","model":"gpt-6.2-sol","service_tier":"priority","effort":"high"}}
+{"type":"event_msg","payload":{"type":"user_message","message":"生成示例报表"}}
+{"type":"response_item","payload":{"type":"function_call","name":"example_tool"}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":1000,"output_tokens":100,"total_tokens":1100}}}}
+{"type":"token_usage_record","payload":{"thread_id":"main","turn_id":"build","usage":{"input_tokens":1000,"cached_input_tokens":400,"cache_write_input_tokens":100,"output_tokens":100,"reasoning_output_tokens":25,"total_tokens":1100},"thread_token_usage":{"total_tokens":1100}}}
+{"type":"token_usage_record","payload":{"thread_id":"main","turn_id":"build","usage":{"input_tokens":1000,"cached_input_tokens":400,"cache_write_input_tokens":100,"output_tokens":100,"reasoning_output_tokens":25,"total_tokens":1100},"thread_token_usage":{"total_tokens":1100}}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":1000,"output_tokens":100,"total_tokens":1100}}}}
+{"type":"token_usage_record","payload":{"thread_id":"main","turn_id":"build","usage":{"input_tokens":1000,"cached_input_tokens":500,"output_tokens":200,"reasoning_output_tokens":55,"total_tokens":1200},"thread_token_usage":{"total_tokens":2300}}}
+{"type":"event_msg","timestamp":"2026-12-01T10:00:08.500Z","payload":{"type":"task_started","turn_id":"cancel"}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":2000,"output_tokens":300,"total_tokens":2300}}}}
+{"type":"event_msg","timestamp":"2026-12-01T10:00:09.250Z","payload":{"type":"turn_aborted","turn_id":"cancel"}}

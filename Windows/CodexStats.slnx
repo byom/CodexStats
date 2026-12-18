@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Desktop/CodexStats.Desktop.csproj" />
+  <Project Path="Core/CodexStats.Core.csproj" />
+  <Folder Name="/Tests/">
+    <Project Path="CoreTests/CodexStats.CoreTests.csproj" />
+    <Project Path="DesktopTests/CodexStats.DesktopTests.csproj" />
+  </Folder>
+</Solution>

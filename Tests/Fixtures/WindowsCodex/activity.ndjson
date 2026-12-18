@@ -1,0 +1,13 @@
+{"type":"session_meta","timestamp":1796119200,"payload":{"id":"live","thread_source":"delegated"}}
+{"type":"event_msg","payload":{"type":"task_started","turn_id":"old","started_at":1796119200125}}
+{"type":"event_msg","payload":{"type":"task_complete","turn_id":"old","completed_at":1796119201359}}
+{"timestamp":"2026-12-01T10:00:02.125Z","type":"event_msg","payload":{"type":"task_started","turn_id":"job","started_at":1796119202}}
+{"timestamp":1796119202250,"type":"turn_context","payload":{"turn_id":"job","model":"gpt-6.2-sol"}}
+{"timestamp":1796119202600,"type":"token_usage_record","payload":{"thread_id":"live","turn_id":"job","usage":{"input_tokens":100000000,"cached_input_tokens":300,"cache_write_input_tokens":500,"output_tokens":400}}}
+{"timestamp":"2026-12-01T10:19:00.321Z","type":"response_item","payload":{"type":"function_call","name":"work","arguments":"{}"}}
+{"timestamp":"2026-12-01T10:29:00.222Z","type":"event_msg","payload":{"type":"item_completed","turn_id":"job","item":{"type":"CommandExecution","thread_id":"inner","output":"private text"}}}
+{"timestamp":"2026-12-01T10:30:00.012Z","type":"event_msg","payload":{"type":"agent_message","turn_id":"missing","message":"other"}}
+{"timestamp":"2026-12-01T10:31:00.000Z","type":"response_item","payload":{"type":"custom_tool_call","turn_id":"missing","name":"other"}}
+{"timestamp":"2026-12-01T10:31:01.000Z","type":"token_usage_record","payload":{"thread_id":"unrelated","turn_id":"job","usage":{"input_tokens":1000}}}
+{"timestamp":"2026-12-01T10:31:02.000Z","type":"response_item","payload":{"type":"web_search_call","thread_id":"unrelated","turn_id":"job"}}
+{"timestamp":"2026-12-01T10:28:00.000Z","type":"event_msg","payload":{"type":"agent_message","turn_id":"job","message":"delayed"}}
