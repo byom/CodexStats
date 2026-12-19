@@ -17,6 +17,22 @@ Codex Stats 是独立的社区工具，不是 OpenAI 官方产品，也不与 Op
 
 项目采用 [MIT License](LICENSE)。第三方依赖及其许可见随附的 NOTICE 文件。
 
+## 界面截图
+
+以下图片来自 Codex Stats 桌面程序，使用合成会话数据展示。
+
+**用量概览**
+
+![用量概览，展示执行时间、会话数、Token、费用估算和趋势图](Docs/screenshots/overview.png)
+
+**实时监控**
+
+![实时监控，展示进行中的任务、已记录 Token 和最近活动](Docs/screenshots/live-monitor.png)
+
+**执行时间线**
+
+![执行时间线，按本地时间展示会话执行区间和并行情况](Docs/screenshots/timeline.png)
+
 [离线使用指南](Docs/使用指南.html) 包含八个可切换的示例界面、备份导入步骤、统计口径和隐私说明。示例使用合成日志。用户日志始终保留在选择的目录内。
 
 ## 版本变化
